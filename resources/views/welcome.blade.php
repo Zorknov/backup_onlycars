@@ -1,0 +1,144 @@
+@extends('layout.main')
+@section('title', 'Baherindo Motor - Premium Motorcycles')
+@section('content')
+
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Image -->
+    <div class="absolute inset-0 z-0">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/haha.jpg-44UMsbsyKdf7xeZ5yQNE4j8RJQaSti.jpeg" 
+             alt="Yamaha NMAX - Premium Urban Mobility" 
+             class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/40"></div>
+    </div>
+    
+    <!-- Hero Content -->
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-6 hero-fade">
+        <h1 class="text-6xl md:text-8xl font-light mb-8 tracking-tight">
+            NMAX 155
+        </h1>
+        <p class="text-xl md:text-2xl font-light mb-12 text-gray-300">
+            Starting at Rp 25,000,000
+        </p>
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+            <button class="tesla-btn-primary px-12 py-4 text-sm font-medium tracking-wider">
+                Order Now
+            </button>
+            <button class="tesla-btn px-12 py-4 text-sm font-medium tracking-wider">
+                Learn More
+            </button>
+        </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10">
+        <div class="w-6 h-10 border border-white/50 rounded-full flex justify-center">
+            <div class="w-1 h-3 bg-white/70 rounded-full mt-2 animate-bounce"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Bar -->
+<section class="bg-white text-black py-16">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div>
+                <div class="text-4xl font-light mb-2">500+</div>
+                <div class="text-sm font-medium tracking-wide uppercase text-gray-600">Satisfied Customers</div>
+            </div>
+            <div>
+                <div class="text-4xl font-light mb-2">5+</div>
+                <div class="text-sm font-medium tracking-wide uppercase text-gray-600">Years of Excellence</div>
+            </div>
+            <div>
+                <div class="text-4xl font-light mb-2">50+</div>
+                <div class="text-sm font-medium tracking-wide uppercase text-gray-600">Premium Models</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Models -->
+<section class="py-24 bg-black">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-6xl font-light mb-6 tracking-tight">
+                Our Models
+            </h2>
+            <p class="text-xl font-light text-gray-400 max-w-2xl mx-auto">
+                Engineered for performance, designed for the future
+            </p>
+        </div>
+
+        <div class="space-y-24">
+            @foreach ($motor as $index => $m)
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center {{ $index % 2 == 1 ? 'lg:grid-flow-col-dense' : '' }}">
+                <!-- Image -->
+                <div class="{{ $index % 2 == 1 ? 'lg:col-start-2' : '' }}">
+                    <img class="w-full h-96 object-cover" 
+                         src="{{ asset('img/Nmax.png') }}" 
+                         alt="{{ $m['name'] }}" />
+                </div>
+                
+                <!-- Content -->
+                <div class="{{ $index % 2 == 1 ? 'lg:col-start-1' : '' }} space-y-8">
+                    <div>
+                        <h3 class="text-4xl md:text-5xl font-light mb-4 tracking-tight">
+                            {{ $m['name'] }}
+                        </h3>
+                        <p class="text-xl font-light text-gray-400 mb-8">
+                            Starting at Rp{{ number_format($m['price'], 0, ',', '.') }}
+                        </p>
+                    </div>
+                    
+                    <!-- Specs -->
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div class="text-2xl font-light">{{ $m['tahun'] }}</div>
+                            <div class="text-sm font-medium tracking-wide uppercase text-gray-500">Year</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-light">{{ number_format($m['km'], 0, ',', '.') }} km</div>
+                            <div class="text-sm font-medium tracking-wide uppercase text-gray-500">Mileage</div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="tesla-btn-primary px-8 py-3 text-sm font-medium tracking-wider">
+                            Order Now
+                        </button>
+                        <button class="tesla-btn px-8 py-3 text-sm font-medium tracking-wider">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section class="relative h-screen flex items-center justify-center">
+    <div class="absolute inset-0 z-0">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/yes.jpg-pAxikDuxPxxWCRSU3bSbqBEHN5vtYl.jpeg" 
+             alt="Experience the Thrill - NMAX Turbo" 
+             class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/50"></div>
+    </div>
+    
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-6">
+        <h2 class="text-5xl md:text-7xl font-light mb-8 tracking-tight">
+            Experience
+        </h2>
+        <p class="text-xl md:text-2xl font-light mb-12 text-gray-300">
+            Feel the power of advanced engineering and superior performance
+        </p>
+        <button class="tesla-btn-primary px-12 py-4 text-sm font-medium tracking-wider">
+            Schedule Test Ride
+        </button>
+    </div>
+</section>
+
+@endsection
